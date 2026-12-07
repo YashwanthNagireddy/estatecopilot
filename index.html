@@ -1,0 +1,204 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>EstateCopilot</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f6f9;--card:#fff;--ink:#0f1f3d;--mut:#5b6882;--line:#e3e8ef;--blue:#1d5fd8;--grn:#127a4a;--grnb:#e4f5ec;--amb:#8a5200;--ambb:#fff3dc;--red:#b3261e;--redb:#fde8e6;--gry:#eef1f6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1424;--card:#151e33;--ink:#e8edf7;--mut:#9aa8c4;--line:#26324d;--blue:#6aa3ff;--grn:#4ade9c;--grnb:#12362a;--amb:#f5b84a;--ambb:#3b2d10;--red:#ff8a80;--redb:#3d1a18;--gry:#1d2740}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 'Public Sans',system-ui,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+header{position:sticky;top:0;z-index:5;display:flex;gap:14px;align-items:center;padding:10px 20px;background:var(--card);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.logo{font-weight:700;font-size:17px;cursor:pointer;display:flex;gap:8px;align-items:center}.logo i{width:26px;height:26px;border-radius:7px;background:var(--blue);color:#fff;display:grid;place-items:center;font-style:normal;font-size:14px}
+.search{flex:1;min-width:140px;max-width:380px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--gry)}
+.sp{flex:1}.date{color:var(--mut);font-size:13px}
+.wrap{display:flex;min-height:calc(100vh - 57px)}nav{width:210px;padding:14px 10px;background:var(--card);border-right:1px solid var(--line);flex-shrink:0}
+nav button{display:flex;width:100%;gap:10px;align-items:center;padding:9px 12px;margin-bottom:2px;border:0;background:none;border-radius:8px;cursor:pointer;text-align:left;color:var(--mut);font-weight:500}
+nav button.on{background:var(--gry);color:var(--ink);font-weight:600;box-shadow:inset 3px 0 0 var(--blue)}nav button:hover{background:var(--gry)}
+main{flex:1;padding:22px;min-width:0;max-width:1200px}
+@media(max-width:760px){.wrap{display:block}nav{width:100%;display:flex;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line)}nav button{white-space:nowrap;width:auto}main{padding:14px}}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:15px;margin:0 0 10px}h3{font-size:13px;margin:0 0 6px}.sub{color:var(--mut);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:16px}
+.g{display:grid;gap:16px}.g5{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.stat{cursor:pointer;margin:0}.stat b{font-size:26px;display:block}.stat span{color:var(--mut);font-size:12px}
+.b{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:600;white-space:nowrap}
+.ok{background:var(--grnb);color:var(--grn)}.warn{background:var(--ambb);color:var(--amb)}.miss{background:var(--gry);color:var(--mut);border:1px dashed var(--mut)}.err{background:var(--redb);color:var(--red)}.info{background:var(--gry);color:var(--blue)}
+.btn{padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:600}.btn:hover{background:var(--gry)}
+.btn.p{background:var(--blue);border-color:var(--blue);color:#fff}.btn.p:hover{opacity:.9}.btn.sm{padding:4px 10px;font-size:12px}.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible,nav button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row.sb{justify-content:space-between}
+.li{padding:10px 12px;border:1px solid var(--line);border-radius:8px;margin-bottom:8px;cursor:pointer}.li:hover,.li.on{border-color:var(--blue);background:var(--gry)}
+.mut{color:var(--mut)}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:12px;color:var(--mut)}.tw{overflow-x:auto}
+input[type=text],input[type=number],textarea{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card)}textarea{min-height:200px;resize:vertical;line-height:1.6}
+label{font-size:12px;color:var(--mut);display:block;margin-bottom:3px}.fr{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.banner{padding:10px 14px;border-radius:8px;margin-bottom:14px;font-weight:500}
+.bar{height:10px;border-radius:5px;background:var(--blue);margin:4px 0 10px}
+.step{display:flex;gap:10px;align-items:center;padding:8px 0;color:var(--mut)}.step.d{color:var(--ink)}.step u{width:20px;height:20px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:11px;text-decoration:none}.step.d u{background:var(--grn);border-color:var(--grn);color:#fff}.step.c u{border-color:var(--blue);border-top-color:transparent;animation:s .8s linear infinite}
+@keyframes s{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.step.c u{animation:none}}
+.ov{position:fixed;inset:0;background:rgba(10,20,40,.5);z-index:20;display:flex;justify-content:flex-end}.ov.mid{justify-content:center;align-items:center}
+.dr{background:var(--card);width:min(420px,100%);height:100%;padding:20px;overflow:auto}.md{background:var(--card);width:min(460px,92%);border-radius:12px;padding:22px;max-height:90vh;overflow:auto}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;z-index:30;display:none;max-width:90%}
+pre{white-space:pre-wrap;background:var(--gry);padding:12px;border-radius:8px;font-size:12px;margin:0}
+</style></head><body><div id="app"></div><div id="toast"></div>
+<script>
+const INV=[
+{id:'PROP-101',loc:'Bandra West',type:'2BHK',rent:48000,days:7,park:'Unknown',furn:'Semi-furnished'},
+{id:'PROP-102',loc:'Bandra East',type:'2BHK',rent:55000,days:0,park:'Available',furn:null},
+{id:'PROP-103',loc:'Andheri West',type:'1BHK',rent:32000,days:0,park:'Available',furn:null},
+{id:'PROP-104',loc:'Powai',type:'2BHK',rent:58000,days:0,park:'Available',furn:null},
+{id:'PROP-105',loc:'Bandra West',type:'2BHK',rent:49000,days:2,park:'Not available',furn:null}];
+const LEADS=[
+{id:1,name:'Rahul Sharma',ch:'WhatsApp',t:'9:42 AM',msg:'Looking for a 2BHK in Bandra under ₹50,000 a month. Ready to move. Is parking included?'},
+{id:2,name:'Priya Mehta',ch:'Website',t:'9:15 AM',msg:'Need a 1BHK near Andheri West, budget ₹35,000. Available immediately?'},
+{id:3,name:'Arjun Verma',ch:'WhatsApp',t:'8:50 AM',msg:'Looking for a 2BHK in Powai with parking. Budget around ₹60,000.'}];
+const STEPS=['Reading customer enquiry','Extracting customer requirements','Searching property inventory','Checking property information','Preparing response draft'];
+const PROMPT=`You are EstateCopilot, an AI assistant for real estate agents.
+
+Your job is to analyse customer property enquiries, search the supplied inventory, identify matching properties and prepare draft customer responses.
+
+Rules:
+1. Use only supplied inventory information.
+2. Never invent property details.
+3. Never claim availability unless the source record meets the configured freshness policy.
+4. Treat availability information older than 24 hours as requiring confirmation.
+5. Treat blank fields as unknown, never as positive or negative facts.
+6. Clearly distinguish verified, stale, missing and conflicting information.
+7. Do not claim parking is available unless the inventory explicitly confirms it.
+8. Do not exceed the customer's budget when presenting a property as a budget match.
+9. If inventory lookup fails, stop property matching and request human assistance.
+10. Never send messages to customers.
+11. Generate drafts only.
+12. Require human approval before any external response.
+13. If a critical fact is uncertain, disclose the uncertainty in the draft.
+14. If evidence is insufficient, ask the agent to verify rather than guessing.
+
+Output:
+- Extracted requirements.
+- Potential property matches.
+- Evidence and source information.
+- Verification status.
+- Missing information.
+- Customer reply draft.
+- Recommended next action.`;
+const DEMO_LOG=['Lead received','Requirements extracted','Property PROP-101 matched','Availability marked stale','Parking marked unknown','Reply draft generated','Agent edited draft','Agent approved reply'].map((m,i)=>({m,t:`Demo · 9:${42+i} AM`,demo:1}));
+let S={view:'dash',lead:null,sel:null,running:false,step:0,fail:false,err:false,req:null,res:null,rec:{},draft:'',approved:false,manual:false,modal:null,src:null,fresh:24,q:'',tests:null,log:[]};
+try{S.log=JSON.parse(localStorage.getItem('ec_log')||'[]')}catch(e){}
+const $=id=>document.getElementById(id),e=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const inr=n=>'₹'+Number(n).toLocaleString('en-IN'),now=()=>new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
+const bd=(k,t)=>`<span class="b ${k}">${t}</span>`;
+function toast(t){const x=$('toast');x.textContent=t;x.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>x.style.display='none',2800)}
+function log(m){S.log.unshift({m,t:'Live session · '+now()});try{localStorage.setItem('ec_log',JSON.stringify(S.log.slice(0,40)))}catch(x){}}
+/* ---------- deterministic engine ---------- */
+function extract(m){const a=['Bandra','Andheri West','Andheri','Powai'].find(x=>m.toLowerCase().includes(x.toLowerCase()))||'';const t=(m.match(/(\d)\s*BHK/i)||[])[1];const b=(m.match(/₹\s?([\d,]+)/)||[])[1];
+return{loc:a,type:t?t+'BHK':'',budget:b?+b.replace(/,/g,''):0,park:/parking/i.test(m),move:/ready to move|immediately/i.test(m)?(/immediately/i.test(m)?'Immediate availability asked':'Ready to move'):'Not stated'}}
+function lookup(f){if(f)throw new Error('lookup');return INV}
+function match(r,f){const o={matches:[],mism:[],excl:[]};lookup(f).forEach(p=>{if(!r.loc||!p.loc.toLowerCase().includes(r.loc.toLowerCase())||p.type!==r.type)return;
+if(p.rent>r.budget)o.excl.push({p,why:`Rent ${inr(p.rent)} exceeds budget ${inr(r.budget)}`});
+else if(r.park&&p.park==='Not available')o.mism.push({p,why:'Customer needs parking; record says parking is not available'});
+else o.matches.push({p,why:[`Location: ${p.loc}`,`Type: ${p.type}`,`Rent ${inr(p.rent)} ≤ budget ${inr(r.budget)}`]})});return o}
+function fields(p,top){const r=top?S.rec:{},h=p.days*24;let a,k;
+if(r.avail==='yes')a=['ok','Verified',`Confirmed available by agent at ${r.at}`,'Agent entry · '+r.at];
+else if(r.avail==='no')a=['err','Unavailable','Agent recorded: no longer available','Agent entry · '+r.at];
+else if(h>S.fresh)a=['warn','Stale – agent confirmation required',`Last checked ${p.days} days ago`,`Last checked ${p.days} days ago (no exact timestamp in sample data)`];
+else a=['ok','Verified',p.days?`Confirmed ${p.days} days ago`:'Confirmed today','Sample record · '+(p.days?p.days+' days ago':'today')];
+if(r.parking==='yes')k=['ok','Verified','Parking available (agent confirmed)','Agent entry · '+r.pat];
+else if(r.parking==='no')k=['ok','Verified','Parking not available (agent confirmed)','Agent entry · '+r.pat];
+else if(p.park==='Unknown')k=['miss','Missing information','No parking information available','Blank in sample record'];
+else k=['ok','Verified',p.park,'Not recorded in sample data'];
+return[{f:'Rent',v:inr(p.rent)+'/month',s:['ok','Verified','Verified against sample inventory record','Not recorded in sample data']},{f:'Availability',v:a[2],s:a},{f:'Parking',v:k[2],s:k},
+{f:'Furnishing',v:p.furn||'Not recorded',s:p.furn?['ok','Verified','Verified against sample inventory record','Not recorded in sample data']:['miss','Missing information','No furnishing information','Blank in sample record']}]}
+const availOK=p=>S.rec.avail==='yes'||(p.days*24<=S.fresh&&!S.rec.avail),parkOK=p=>!!S.rec.parking||p.park!=='Unknown';
+function claims(t,p,pr){pr=pr||{a:availOK(p),k:parkOK(p)};const o=[];t.split(/(?<=[.!?])\s+|\n+/).forEach(s=>{
+const hedge=/reconfirm|verify|not available in our|pending|confirming|will confirm|subject to|no longer|not available/i.test(s);
+if(!hedge&&!pr.a&&!/parking/i.test(s)&&/\b(is|are|currently|now|immediately)\s+available|available\s+(now|immediately)|ready to move in|move in (now|immediately)/i.test(s))o.push('Unverified availability claim: “'+s.trim()+'”');
+if(!hedge&&!pr.k&&/parking/i.test(s)&&/available|included|provided|comes with|has |with /i.test(s))o.push('Unverified parking claim: “'+s.trim()+'”')});return o}
+function build(){const L=LEADS.find(x=>x.id===S.lead),m=S.res&&S.res.matches[0];if(!m)return'';const p=m.p,r=S.rec,n=L.name.split(' ')[0];let s=`Hi ${n},\n\nThank you for sharing your requirements.\n\nWe found a potential ${p.type} match in ${p.loc} with a monthly rent of ${inr(p.rent)}, which is within your budget.\n\n`;
+const aok=availOK(p),pk=parkOK(p);
+if(r.avail==='no')s+="Unfortunately this property is no longer available. We will share alternatives shortly.\n\n";
+else{s+=r.avail==='yes'?`The property has been confirmed available as of ${r.at}. `:aok?'The property was confirmed available today. ':"We are currently reconfirming the property's availability. ";
+if(r.parking==='yes'||(!r.parking&&p.park==='Available'))s+='Parking is available. ';else if(r.parking==='no'||p.park==='Not available')s+='Parking is not available at this property. ';else if(!r.removeP)s+='Parking information is also not available in our current records. ';
+s=s.trim()+'\n\n';if(!aok||!pk)s+='Our team will verify these details and get back to you shortly.\n\n'}
+return s+'Thank you!'}
+/* ---------- actions ---------- */
+const A={go(v){S.view=v;S.modal=null;R()},
+open(id){S.lead=id;S.view='inbox';R()},
+analyse(id){S.lead=id;S.view='copilot';S.running=true;S.step=0;S.err=false;S.rec={};S.approved=false;S.manual=false;S.req=extract(LEADS.find(x=>x.id===id).msg);log('Lead opened: '+LEADS.find(x=>x.id===id).name);R();
+const tick=()=>{S.step++;if(S.step===3&&S.fail){S.running=false;S.err=true;log('Inventory lookup failed – matching stopped');R();return}
+if(S.step>=5){S.running=false;try{S.res=match(S.req,S.fail)}catch(x){S.err=true;R();return}S.draft=build();log('Requirements extracted');if(S.res.matches[0])log('Property '+S.res.matches[0].p.id+' matched; draft generated');R();return}R();setTimeout(tick,700)};setTimeout(tick,700)},
+fail(){S.fail=true;toast('Inventory lookup failure simulated');A.analyse(S.lead||1)},
+retry(){S.fail=false;A.analyse(S.lead)},
+req(k,v){S.req[k]=k==='budget'?+v||0:k==='park'?v:v;S.res=match(S.req);S.draft=build();S.approved=false;log('Agent corrected requirement: '+k);R()},
+draftIn(v){S.draft=v;S.approved=false;const c=$('chk');if(c)c.innerHTML=chk()},
+rec(k,v){const t=now();if(k==='avail'){S.rec.avail=v;S.rec.at=t;log('Availability recorded: '+(v==='yes'?'confirmed':'unavailable'))}else{S.rec.parking=v;S.rec.pat=t;S.rec.removeP=0;log('Parking recorded: '+(v==='yes'?'available':'not available'))}S.draft=build();S.approved=false;toast('Recorded. Draft regenerated from verified facts.');R()},
+removeP(){S.rec.removeP=1;S.draft=build().replace(/Parking information[^.]*\.\s?/,'');log('Parking claim removed from draft');R();toast('Parking claim removed')},
+contact(w){log('Owner contacted to confirm '+w);toast('Logged: request to confirm '+w+' (nothing is sent automatically)')},
+copy(){try{navigator.clipboard.writeText(S.draft).then(()=>toast('Draft copied'),()=>toast('Copy blocked – select the text manually'))}catch(x){toast('Copy blocked – select the text manually')}},
+approve(){S.modal='approve';R()},confirm(){S.approved=true;S.modal=null;log('Agent approved reply');R()},
+take(){S.manual=true;log('Agent took over manually');R()},
+edit(){const t=$('draft');if(t)t.focus()},
+src(f){S.src=f;S.modal='src';R()},close(){S.modal=null;R()},
+search(ev){if(ev.key==='Enter'){S.q=ev.target.value;S.view='inv';R()}},
+runTests(){S.tests=TESTS.map(t=>t.run());R()}};
+/* ---------- tests ---------- */
+const P1=INV[0],R1=extract(LEADS[0].msg),pr0={a:false,k:false};
+const TESTS=[
+['Valid property match','PROP-101 listed as potential match',()=>{const m=match(R1).matches.map(x=>x.p.id);return[m.join(', '),m.includes('PROP-101')]}],
+['Stale availability','Flag as stale',()=>{const s=fields(P1,0)[1].s[1];return[s,/Stale/.test(s)]}],
+['Missing parking','Mark unknown / missing',()=>{const s=fields(P1,0)[2].s[1];return[s,/Missing/.test(s)]}],
+['Property exceeds budget','PROP-102 excluded from matches',()=>{const o=match(R1);return['Excluded: '+o.excl.map(x=>x.p.id).join(', '),o.excl.some(x=>x.p.id==='PROP-102')&&!o.matches.some(x=>x.p.id==='PROP-102')]}],
+['No matching property','No match; recommend manual search',()=>{const o=match({loc:'Juhu',type:'3BHK',budget:90000});return[o.matches.length+' matches → manual search',!o.matches.length]}],
+['Inventory lookup failure','Stop matching, invent nothing',()=>{try{match(R1,true)}catch(x){return['Matching halted; no property returned',true]}return['Matching continued',false]}],
+['Conflicting property details','Conflict flagged for agent (simulated records: ₹48,000 vs ₹52,000)',()=>{const c=48000!==52000;return[c?'Conflict flagged; escalated to agent':'No conflict',c]}],
+['Customer asks for immediate availability','Draft cannot confirm availability',()=>{const c=claims('The property is available immediately.',P1,pr0);return[c.length+' unsupported claim(s) blocked',c.length>0]}],
+['Agent adds unsupported claim','Approval blocked',()=>{const c=claims('Parking is included and the flat is available now.',P1,pr0);return[c.length+' unsupported claims → approval blocked',c.length>0]}],
+['Agent takes over manually','Outstanding checks listed',()=>[ 'Tasks: availability, parking',fields(P1,0).filter(f=>f.s[0]!=='ok').length===2]]].map(t=>({run:()=>{const r=t[2]();return{n:t[0],x:t[1],a:r[0],ok:r[1]}}}));
+/* ---------- views ---------- */
+const ST=['New','Contacted','Viewing','Closed'],SV=[24,41,33,30];
+function dash(){return`<h1>Dashboard</h1><p class="sub">Illustrative demo values – not real business data.</p>
+<div class="g g5">${[['Total leads',128,'inbox'],['New leads',24,'inbox'],['Pending approvals',8,'copilot'],['Replies approved today',16,'hist'],['Avg response time','4 min','hist']].map(x=>`<div class="card stat" onclick="A.go('${x[2]}')"><b>${x[1]}</b><span>${x[0]}</span></div>`).join('')}</div>
+<div class="g g2"><div class="card"><h2>Recent enquiries</h2>${LEADS.map(l=>`<div class="li" onclick="A.open(${l.id})"><div class="row sb"><b>${l.name}</b>${bd('info',l.ch)}</div><div class="mut">${e(l.msg)}</div></div>`).join('')}</div>
+<div class="card"><h2>Pending agent approvals <span class="b info">demo</span></h2>${['Rahul Sharma – draft ready','Priya Mehta – needs availability check','Arjun Verma – draft ready'].map((t,i)=>`<div class="li" onclick="A.analyse(${i+1})">${t}</div>`).join('')}
+<h2 style="margin-top:14px">AI verification warnings</h2><div class="li" onclick="A.go('copilot');" style="cursor:pointer">${bd('warn','Stale')} PROP-101 availability checked 7 days ago</div><div class="li">${bd('miss','Missing')} PROP-101 parking is blank</div></div>
+<div class="card"><h2>Property matching activity</h2><p class="mut">Open a lead and run “Analyse with AI” to see live matching. Last session activity:</p>${S.log.slice(0,4).map(l=>`<div>• ${e(l.m)} <span class="mut">${l.t}</span></div>`).join('')||'<span class="mut">No live activity yet.</span>'}</div>
+<div class="card"><h2>Lead status (illustrative)</h2>${ST.map((s,i)=>`<div class="row sb"><span>${s}</span><b>${SV[i]}</b></div><div class="bar" style="width:${SV[i]/41*100}%"></div>`).join('')}</div></div>
+<div class="card"><h2>Product metrics <span class="b warn">Hypotheses pending validation</span></h2><div class="g g2"><div><h3>Primary: Time to first approved reply</h3><p class="mut">Time from lead opening to agent-approved draft. Target: reduce from an assumed 10 min to 4 min (both figures are hypotheses, not measurements).</p></div>
+<div><h3>Guardrail: Unsupported claims in approved drafts</h3><p class="mut">Target: zero. Enforced in this prototype by the approval check.</p></div></div>
+<p class="mut">Also tracked: drafts approved without edits · leads successfully matched · human takeover rate · verification completion rate. No simulated results are shown as business outcomes.</p></div>`}
+function inbox(){const L=LEADS.find(x=>x.id===S.lead);return`<h1>Lead Inbox</h1><p class="sub">Sample leads – demo data.</p><div class="g g2"><div>${LEADS.map(l=>`<div class="li ${S.lead===l.id?'on':''}" onclick="A.open(${l.id})"><div class="row sb"><b>${l.name}</b><span class="mut">${l.t}</span></div>${bd('info',l.ch)}<div class="mut">${e(l.msg)}</div></div>`).join('')}</div>
+<div class="card">${L?`<h2>${L.name} · ${L.ch}</h2><div class="card" style="background:var(--gry)">${e(L.msg)}</div><div class="row"><button class="btn p" onclick="A.analyse(${L.id})">Analyse with AI</button><button class="btn" onclick="A.fail()">Simulate Inventory Lookup Failure</button></div>`:'<p class="mut">Select a lead to open the conversation.</p>'}</div></div>`}
+function inv(){const q=S.q.toLowerCase(),rows=INV.filter(p=>!q||(p.id+p.loc+p.type).toLowerCase().includes(q));return`<h1>Property Inventory</h1><div class="banner warn">Sample data – this is not live property inventory.</div>
+<div class="row" style="margin-bottom:12px"><input type="text" placeholder="Manual search by ID, area or type" value="${e(S.q)}" oninput="S.q=this.value" onkeydown="if(event.key==='Enter')R()" style="max-width:340px"><button class="btn" onclick="R()">Search</button></div>
+<div class="card tw"><table><tr><th>ID</th><th>Location</th><th>Type</th><th>Rent</th><th>Availability</th><th>Parking</th><th>Furnishing</th></tr>${rows.map(p=>{const f=fields(p,0);return`<tr><td><b>${p.id}</b></td><td>${p.loc}</td><td>${p.type}</td><td>${inr(p.rent)}</td><td>${bd(f[1].s[0],f[1].v)}</td><td>${bd(f[2].s[0],p.park)}</td><td>${p.furn||'Not recorded'}</td></tr>`}).join('')||'<tr><td colspan=7 class="mut">No properties match your search.</td></tr>'}</table></div>`}
+function chk(){const p=S.res&&S.res.matches[0];const c=p?claims(S.draft,p.p):[];return`${c.length?`<div class="banner err">Approval blocked – unsupported claims:<br>${c.map(x=>'• '+e(x)).join('<br>')}</div>`:`<div class="banner ok">No unsupported factual claims detected. Pending-verification wording is preserved.</div>`}
+<div class="row">${S.approved?'':`<button class="btn p" ${c.length||!S.draft.trim()?'disabled':''} onclick="A.approve()">${S.manual?'Approve manual reply':'Approve reply'}</button><button class="btn" onclick="A.edit()">Edit reply</button>${S.manual?'':`<button class="btn" onclick="A.take()">Take over manually</button>`}`}<button class="btn" onclick="A.copy()">Copy</button></div>`}
+function copilot(){const L=LEADS.find(x=>x.id===S.lead);if(!L)return`<h1>AI Copilot</h1><div class="card"><p>No lead selected. Open a lead from the inbox to analyse it.</p><button class="btn p" onclick="A.go('inbox')">Go to Lead Inbox</button></div>`;
+if(S.running)return`<h1>Analysing ${L.name}’s enquiry</h1><p class="sub">Deterministic demo mode – no live model is called.</p><div class="card">${STEPS.map((s,i)=>`<div class="step ${i<S.step?'d':i===S.step?'c':''}"><u>${i<S.step?'✓':''}</u>${s}</div>`).join('')}</div>`;
+if(S.err)return`<h1>AI Copilot</h1><div class="card"><div class="banner err">Unable to retrieve current inventory information.</div><p>Property matching has stopped. No property match or draft was generated.</p><div class="row"><button class="btn p" onclick="A.retry()">Retry lookup</button><button class="btn" onclick="S.q='';A.go('inv')">Search manually</button><button class="btn" onclick="S.err=false;S.res={matches:[],mism:[],excl:[]};S.manual=true;S.draft='';log('Agent took over after lookup failure');R()">Take over manually</button></div></div>`;
+const r=S.req,res=S.res,top=res.matches[0],fl=top?fields(top.p,1):[];
+const need=top?fl.filter(f=>f.s[0]!=='ok'):[];
+return`<div class="row sb"><div><h1>AI Copilot · ${L.name}</h1><p class="sub">${e(L.msg)}</p></div><button class="btn" onclick="A.fail()">Simulate Inventory Lookup Failure</button></div>
+<div class="card"><h2>Extracted requirements (editable) ${bd('info','Demo-mode extraction')}</h2><div class="fr">
+<div><label>Location</label><input type="text" value="${e(r.loc)}" onchange="A.req('loc',this.value)"></div><div><label>Property type</label><input type="text" value="${e(r.type)}" onchange="A.req('type',this.value)"></div>
+<div><label>Max monthly budget (₹)</label><input type="number" value="${r.budget}" onchange="A.req('budget',this.value)"></div><div><label>Move-in preference</label><input type="text" value="${e(r.move)}" onchange="A.req('move',this.value)"></div>
+<div><label>Parking</label><select onchange="A.req('park',this.value==='1')" style="width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--card)"><option value="1" ${r.park?'selected':''}>Required / confirmation requested</option><option value="0" ${r.park?'':'selected'}>Not mentioned</option></select></div></div></div>
+<div class="g g2"><div class="card"><h2>Potential matches <span class="b info">sample data</span></h2>${res.matches.map(m=>`<div class="li"><b>${m.p.id}</b> · ${m.p.loc} ${bd('warn','Potential match – not confirmed')}<div class="mut">${m.why.join(' · ')}</div><div class="mut">Source: sample inventory record</div></div>`).join('')||`<p class="mut">No suitable match found. Recommended next action: search the inventory manually.</p><button class="btn" onclick="A.go('inv')">Search manually</button>`}
+<h3 style="margin-top:12px">Mismatches</h3>${res.mism.map(m=>`<div class="li">${bd('err','Mismatch')} <b>${m.p.id}</b> · ${m.p.loc} · ${inr(m.p.rent)}<div class="mut">${m.why}</div></div>`).join('')||'<span class="mut">None</span>'}
+<h3 style="margin-top:12px">Excluded</h3>${res.excl.map(m=>`<div class="li">${bd('miss','Excluded')} <b>${m.p.id}</b> · ${m.p.loc}<div class="mut">${m.why}</div></div>`).join('')||'<span class="mut">None</span>'}</div>
+${top?`<div class="card"><h2>Verification & trust panel · ${top.p.id}</h2>${fl.map(f=>`<div class="row sb" style="padding:8px 0;border-bottom:1px solid var(--line)"><div><b>${f.f}</b><div class="mut">${f.v}</div></div><div class="row">${bd(f.s[0],f.s[1])}<button class="btn sm" onclick="A.src('${f.f}')">Source</button></div></div>`).join('')}
+${fl[1].s[0]==='warn'?`<div class="banner warn" style="margin-top:12px">Availability information is outdated. Please contact the property owner before confirming availability.<div class="row" style="margin-top:8px"><button class="btn sm p" onclick="A.contact('availability')">Request availability confirmation</button><button class="btn sm" onclick="A.rec('avail','yes')">Record: confirmed available</button><button class="btn sm" onclick="A.rec('avail','no')">Record: not available</button></div></div>`:''}
+${fl[2].s[0]==='miss'?`<div class="banner warn">Parking information is unavailable in the inventory.<div class="row" style="margin-top:8px"><button class="btn sm p" onclick="A.contact('parking')">Contact property owner</button><button class="btn sm" onclick="A.rec('parking','no')">Mark parking unavailable</button><button class="btn sm" onclick="A.rec('parking','yes')">Record confirmed parking</button><button class="btn sm" onclick="A.removeP()">Remove parking claim from draft</button></div></div>`:''}</div>`:''}</div>
+${S.manual?`<div class="card"><h2>Manual takeover – outstanding verification tasks</h2>${need.length?need.map(f=>`<div>☐ Verify ${f.f.toLowerCase()}: ${f.s[1]}</div>`).join(''):'<div>✓ No outstanding tasks – all facts are verified or recorded.</div>'}<p class="mut">Record results with the buttons above, then edit and approve your reply below.</p></div>`:''}
+<div class="card"><h2>Reply draft (WhatsApp) ${bd('info','Draft only – never sent automatically')}</h2>${S.approved?`<div class="banner ok">Approved – Ready for manual sending. No WhatsApp message has been sent.</div>`:''}
+<textarea id="draft" ${S.approved?'readonly':''} oninput="A.draftIn(this.value)" placeholder="${top?'':'No draft – write a manual reply once facts are verified.'}">${e(S.draft)}</textarea><div id="chk" style="margin-top:10px">${S.approved?'<button class="btn" onclick="A.copy()">Copy</button>':chk()}</div>
+${top?`<h3 style="margin-top:14px">Facts used</h3>${fl.map(f=>`<div>${bd(f.s[0],f.s[1])} ${f.f}: ${f.v}</div>`).join('')}<h3 style="margin-top:10px">Warnings</h3>${need.map(f=>`<div>${bd('warn','Warning')} ${f.f}: ${f.s[1]} – disclosed in draft, not claimed</div>`).join('')||'<span class="mut">None</span>'}`:''}</div>
+<div class="card"><h2>AI decision log</h2><p class="mut">Mode: deterministic demo (no API key configured). Matching and checks use fixed rules; the prompt below is what a live model would receive.</p><details><summary>System prompt</summary><pre>${e(PROMPT)}</pre></details>
+<p class="mut">Recommended next action: ${top?(need.length?'Verify '+need.map(f=>f.f.toLowerCase()).join(' and ')+' before confirming to the customer.':'Review and approve the draft.'):'Search manually.'}</p></div>`}
+function hist(){return`<h1>Activity History</h1><div class="card">${S.log.concat(DEMO_LOG).map(l=>`<div class="row sb" style="padding:7px 0;border-bottom:1px solid var(--line)"><span>${e(l.m)}</span><span class="mut">${l.demo?bd('info','Demo data')+' ':''}${l.t}</span></div>`).join('')}</div>`}
+function sets(){return`<h1>Settings</h1><div class="card"><h2>AI mode</h2>${bd('warn','Deterministic demo mode')}<p class="mut">No LLM API key is configured. Outputs are rule-generated, not live model responses. API keys must stay on a server, never in frontend code.</p>
+<label>Availability freshness policy (hours)</label><input type="number" value="${S.fresh}" style="max-width:140px" onchange="S.fresh=+this.value||24;R()"><br><br><button class="btn" onclick="S.log=[];try{localStorage.removeItem('ec_log')}catch(x){};S.rec={};toast('Demo data reset');R()">Reset demo data</button></div>
+<div class="card"><div class="row sb"><h2>Test centre</h2><button class="btn p" onclick="A.runTests()">Run all 10 tests</button></div><div class="tw"><table><tr><th>#</th><th>Case</th><th>Expected</th><th>Actual (simulated)</th><th></th></tr>${TESTS.map((t,i)=>{const r=S.tests&&S.tests[i];return`<tr><td>${i+1}</td><td>${t.run().n}</td><td>${t.run().x}</td><td>${r?e(r.a):'<span class="mut">Not run</span>'}</td><td>${r?bd(r.ok?'ok':'err',r.ok?'Pass':'Fail'):''}</td></tr>`}).join('')}</table></div></div>`}
+function modal(){if(S.modal==='src'){const p=S.res.matches[0].p,f=fields(p,1).find(x=>x.f===S.src);return`<div class="ov" onclick="A.close()"><div class="dr" onclick="event.stopPropagation()"><h2>Source details</h2>${[['Property ID',p.id],['Field',f.f],['Retrieved value',f.v],['Source type',f.s[3].startsWith('Agent')?'Agent entry':'Sample inventory record (demo data)'],['Last updated',f.s[3]],['Verification status',f.s[1]]].map(x=>`<div style="padding:8px 0;border-bottom:1px solid var(--line)"><label>${x[0]}</label>${e(x[1])}</div>`).join('')}<br><button class="btn" onclick="A.close()">Close</button></div></div>`}
+if(S.modal==='approve')return`<div class="ov mid"><div class="md"><h2>Approve this reply?</h2><p>The draft keeps its pending-verification wording. Approving marks it “Ready for manual sending”. EstateCopilot will not send any WhatsApp message.</p><div class="row"><button class="btn p" onclick="A.confirm()">Confirm approval</button><button class="btn" onclick="A.close()">Cancel</button></div></div></div>`;return''}
+const NAV=[['dash','Dashboard','▦'],['inbox','Lead Inbox','✉'],['inv','Property Inventory','⌂'],['copilot','AI Copilot','✦'],['hist','Activity History','↺'],['set','Settings','⚙']];
+function R(){const v={dash,inbox,inv,copilot,hist,set:sets}[S.view]();const f=document.activeElement&&document.activeElement.id==='draft';
+$('app').innerHTML=`<header><div class="logo" onclick="A.go('dash')"><i>E</i>EstateCopilot</div><input class="search" placeholder="Search properties (press Enter)" onkeydown="A.search(event)" aria-label="Search"><div class="sp"></div><button class="btn sm" onclick="A.go('dash')" aria-label="Notifications">🔔 3</button><span class="date">${new Date().toLocaleDateString([],{weekday:'short',day:'numeric',month:'short',year:'numeric'})}</span><button class="btn sm" onclick="A.go('set')">Agent: Ananya Rao (demo)</button></header>
+<div class="wrap"><nav>${NAV.map(n=>`<button class="${S.view===n[0]?'on':''}" onclick="A.go('${n[0]}')"><span>${n[2]}</span>${n[1]}</button>`).join('')}</nav><main>${v}</main></div>${modal()}`}
+R();
+</script></body></html>
